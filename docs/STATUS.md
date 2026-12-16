@@ -72,9 +72,9 @@ powershell -ExecutionPolicy Bypass -File <你的目录>\tools\say_done.ps1 -Text
 
 热键询问时**先读自动进度**（DSH 会话缓存 `%USERPROFILE%\.dsh\storages\session_projcache\sessions\*.json` 里最新一份）：
 
-1. **todos.val** → “任务进度 0/3：<in_progress 的 content>”；
-2. **sessionStats.val.pendingCalls** → “正在等工具返回（N 个调用）”；
-3. **turnBoundary.val.lastTurn** → 没有别的可说时：“第 N 轮，正在工作”。
+1. **todos.val** → “正在做：<当前那项的人话短标题>。”——**不报数字/步数**；
+2. **sessionStats.val.pendingCalls** → “还在等工具返回。”；
+3. 没有别的可说时：“正在工作。”
 
 **优先级：自动抓取（会话状态）> 手写 message > mtime 兜底。** 手动 message 只是补充，不再覆盖自动进度。
 
@@ -84,13 +84,15 @@ powershell -ExecutionPolicy Bypass -File <你的目录>\tools\say_done.ps1 -Text
 
 - **不原文念自动抓到的东西**：todo 里的技术词（`turn/step`、`pendingCalls`、`todos`、缓存、字段名…）不进播报；只取一个**人话短标题**（≤22 字，去掉 Markdown、括号、引号）。
 - **模板**：
-  - 忙：`正在做：给开源项目补文档。共 3 步，正在第 1 步。还在等工具返回。`
+  - 忙：`正在做：给开源项目补文档。还在等工具返回。`
   - 没有清单：`正在工作。`
   - 空闲：`小灰鱼现在空闲，没有在工作，可以动。`
 - **过滤（命中就不念标题，只报进度）**：密码｜口令｜密钥｜令牌｜token｜password｜secret｜邮箱｜手机号｜电话｜身份证｜银行｜账号｜账户｜住址｜真名｜@｜链接｜本地路径。
 - **空闲不念进度**：`state=idle` 时只报空闲；`mtime` 兜底翻成“正在工作”时才用自动进度。
 - **todo 标题由我写成人话**（例：“给开源项目补文档”“上传文件到开源仓库”“验证并收工”），不写技术长句。
-- 验证输出（2026-12-17 03:35）：`正在做：给开源项目补文档。共 3 步，正在第 1 步。还在等工具返回。`
+- 验证输出（整理后）：`正在做：给开源项目补文档。还在等工具返回。`
+- **不报“几个任务/第几步”**（作者 2026-12-17 定）：只报“正在做：…”。
+- **“任务完成”只在真的停下后说**：`say_done.ps1` 是最后一步（写 `idle` + 说“做完了”）；说完不再改文件、不再调工具、不再检查。
 
 ## 6. 换音色 / 换语音包（作者 2026-12-17 要求写明）
 
@@ -110,7 +112,7 @@ $s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo | Select-Object Name, Cu
 
 | 文件 | 位置 | 内容 |
 |---|---|---|
-| `tools/ask_listener.ps1` | **第 14 行** | `try { $synth.SelectVoice('Microsoft Huihui Desktop') } catch {}` |
+| `tools/ask_listener.ps1` | **第 10 行** | `try { $synth.SelectVoice('Microsoft Huihui Desktop') } catch {}` |
 | `tools/say.ps1` | **第 3 行** 的 `$Voice` 默认值 | `[string]$Voice = 'Microsoft Huihui Desktop'`（调用时也可传 `-Voice 'Microsoft Zira Desktop'`） |
 | `tools/say_done.ps1` | 调 `say.ps1` | 沿用同一个音色；也可给 `say_done.ps1` 传 `-Voice`（若加了参数） |
 
