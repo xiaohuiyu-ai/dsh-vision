@@ -75,6 +75,8 @@ wait_until(predicate, ...)             # 命中即停
 | `docs/PROTOCOL.md` | v2 协议草案（对象、接口、采样、证据、边界） |
 | `docs/RECIPES.md` | 场景配方（读字幕 / 等按钮 / 看演示 / 抓闪字） |
 | `docs/RELATED.md` | 相邻问题：人机“状态播报”与询问热键（旁边那件事） |
+| `docs/STATUS.md` | **状态播报详细协议 + 换音色/换语音包**（指到具体行） |
+| `tools/` | 可运行的 PowerShell 脚本：`set_status.ps1`、`ask_listener.ps1`（Ctrl+Alt+D）、`say.ps1`、`say_done.ps1` |
 | `vision_capture.py` | **v1 参考实现**：连续抓屏 → `index.csv`（序号、时间戳、文件名）→ 每 20 帧拼一张接触表（4 列）；`--ocr` 可选（pytesseract） |
 | `LICENSE` | MIT |
 
@@ -93,4 +95,5 @@ wait_until(predicate, ...)             # 命中即停
 ## 许可
 
 MIT。欢迎开 Issue / PR / 在讨论帖里提想法。
+
 
