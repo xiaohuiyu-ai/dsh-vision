@@ -41,7 +41,6 @@ function Get-AutoText {
       $title = ''
       if ($cur.Count -gt 0) { $title = Limit-Speak ([string]$cur[0].content) 22 }
       if ($title -and ($title -notmatch $bad)) { $parts += ("正在做：{0}。" -f $title) }
-      if ($done -eq 0) { $parts += ("共 {0} 步，正在第 1 步。" -f $total) } else { $parts += ("共 {0} 步，已完成 {1} 步。" -f $total, $done) }
     }
     $pc = $rows.sessionStats.val.pendingCalls
     if ($pc) { $n=@($pc.PSObject.Properties).Count; if ($n -gt 0) { $parts += '还在等工具返回。' } }
